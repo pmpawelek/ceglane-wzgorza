@@ -164,3 +164,55 @@ revoke all on function public.cancel_booking_request(uuid) from public, anon;
 grant execute on function public.accept_booking_request(uuid) to authenticated;
 grant execute on function public.decline_booking_request(uuid) to authenticated;
 grant execute on function public.cancel_booking_request(uuid) to authenticated;
+
+create or replace function public.get_public_availability(
+  p_resource text,
+  p_from date,
+  p_to date
+)
+returns table (
+  resource text,
+  start_date date,
+  end_date date
+)
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+begin
+  if p_resource is null or p_resource not in ('domek-01', 'domek-02', 'sala') then
+    raise exception using errcode = '22023', message = 'Nieprawidłowy obiekt.';
+  end if;
+
+  if p_from is null
+    or p_to is null
+    or p_from < current_date
+    or p_to <= p_from
+    or p_to - p_from > 370
+    or p_to > current_date + 370
+  then
+    raise exception using errcode = '22023', message = 'Nieprawidłowy zakres dat.';
+  end if;
+
+  return query
+  select booking.resource, booking.start_date, booking.end_date
+  from public.booking_requests as booking
+  where booking.resource = p_resource
+    and booking.status = 'accepted'
+    and daterange(
+      booking.start_date,
+      case
+        when booking.resource = 'sala' then booking.end_date + 1
+        else booking.end_date
+      end,
+      '[)'
+    ) && daterange(p_from, p_to, '[)')
+  order by booking.start_date;
+end;
+$$;
+
+revoke all on function public.get_public_availability(text, date, date)
+  from public, anon, authenticated;
+grant execute on function public.get_public_availability(text, date, date)
+  to anon, authenticated;

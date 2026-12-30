@@ -16,6 +16,9 @@ function getErrorMessage(data, status) {
   if (status === 401) return "Sesja wygasła lub dane logowania są nieprawidłowe. Zaloguj się ponownie.";
   if (status === 403) return "Brak uprawnień do tej operacji.";
   if (status === 400 && data && data.error === "invalid_grant") return "Nieprawidłowy adres e-mail albo hasło.";
+  if (data && data.code === "PGRST202" && data.message && data.message.includes("get_public_availability")) {
+    return "Kalendarz dostępności wymaga uruchomienia najnowszego pliku supabase/schema.sql w Supabase.";
+  }
   if (status === 409 || (data && data.code === "23P01")) return "Ten termin został już zajęty. Odśwież listę i zaproponuj inny termin.";
   if (data && typeof data.message === "string" && data.message.includes("Ten termin został już zajęty")) {
     return "Ten termin został już zajęty. Odśwież listę i zaproponuj inny termin.";
@@ -62,6 +65,13 @@ export function createBookingRequest(payload) {
     method: "POST",
     headers: { Prefer: "return=minimal" },
     body: payload
+  });
+}
+
+export function getPublicAvailability(resource, from, to) {
+  return request("/rest/v1/rpc/get_public_availability", {
+    method: "POST",
+    body: { p_resource: resource, p_from: from, p_to: to }
   });
 }
 

@@ -173,6 +173,30 @@
             <p class="card-kicker">Prośba o rezerwację</p>
             <p>Wypełnij pola, a wrócimy do Ciebie z odpowiedzią.</p>
           </div>
+          <div class="availability-calendar" id="availability-calendar" aria-labelledby="availability-heading">
+            <div class="availability-calendar__top">
+              <div>
+                <p class="card-kicker" id="availability-heading">Dostępność obiektu</p>
+                <p class="availability-calendar__selection" id="calendar-selection" role="status" aria-live="polite">Wybierz dzień przyjazdu lub początek spotkania.</p>
+              </div>
+              <button class="calendar-refresh" id="refresh-availability" type="button" aria-label="Odśwież dostępność">Odśwież</button>
+            </div>
+            <div class="calendar-navigation">
+              <button class="calendar-nav-button" id="calendar-prev" type="button" aria-label="Poprzedni miesiąc">←</button>
+              <h3 id="calendar-month" aria-live="polite"></h3>
+              <button class="calendar-nav-button" id="calendar-next" type="button" aria-label="Następny miesiąc">→</button>
+            </div>
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span>Pn</span><span>Wt</span><span>Śr</span><span>Cz</span><span>Pt</span><span>So</span><span>Nd</span>
+            </div>
+            <div class="calendar-days" id="availability-days" role="group" aria-label="Dni wybranego miesiąca"></div>
+            <p class="availability-calendar__status" id="availability-status" role="status" aria-live="polite">Ładowanie dostępności…</p>
+            <div class="calendar-legend" aria-label="Legenda kalendarza">
+              <span><i class="calendar-legend__swatch calendar-legend__swatch--free"></i> Dostępny</span>
+              <span><i class="calendar-legend__swatch calendar-legend__swatch--busy"></i> Zajęty</span>
+              <span><i class="calendar-legend__swatch calendar-legend__swatch--selected"></i> Twój wybór</span>
+            </div>
+          </div>
           <div class="reservation-form__grid">
             <label class="form-field">
               <span>Obiekt</span>
