@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#263a31">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Panel rezerwacji — Ceglane Wzgórza</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="admin.css">
+    <script type="module" src="booking-admin.js"></script>
+  </head>
+  <body>
+    <header class="admin-header">
+      <a class="admin-brand" href="index.html" aria-label="Wróć na stronę Ceglanych Wzgórz">
+        <img src="assets/logo.png" alt="Ceglane Wzgórza" width="2979" height="734">
+      </a>
+      <a href="index.html">Strona obiektu <span aria-hidden="true">↗</span></a>
+    </header>
+    <main class="admin-main">
+      <section class="admin-login" id="admin-login" aria-labelledby="login-title">
+        <p class="eyebrow">Dostęp dla gospodarza</p>
+        <h1 id="login-title">Panel <em>rezerwacji.</em></h1>
+        <p class="admin-intro">Zaloguj się, aby sprawdzić prośby o termin, zaakceptować rezerwację lub przygotować odpowiedź.</p>
+        <p class="admin-hint">Panel nie wysyła automatycznych powiadomień — sprawdzaj oczekujące prośby. Po decyzji możesz przygotować e-mail do gościa.</p>
+        <form id="login-form">
+          <label for="login-email">Adres e-mail</label>
+          <input id="login-email" name="email" type="email" autocomplete="username" required>
+          <label for="login-password">Hasło</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+          <button type="submit" class="admin-button admin-button--primary">Zaloguj się</button>
+          <p class="admin-message" id="login-message" role="status" aria-live="polite"></p>
+        </form>
+        <p class="admin-hint">Konto administratora musi być wcześniej utworzone w Supabase. Rejestracja publiczna powinna być wyłączona.</p>
+      </section>
+
+      <section class="admin-dashboard" id="admin-dashboard" hidden aria-labelledby="dashboard-title">
+        <div class="dashboard-heading">
+          <div>
+            <p class="eyebrow">Ceglane Wzgórza</p>
+            <h1 id="dashboard-title">Prośby o <em>termin.</em></h1>
+          </div>
+          <button type="button" class="admin-button" id="sign-out">Wyloguj</button>
+        </div>
+        <div class="dashboard-toolbar">
+          <label for="status-filter">Pokaż</label>
+          <select id="status-filter">
+            <option value="all">Wszystkie prośby</option>
+            <option value="pending">Oczekujące</option>
+            <option value="accepted">Zaakceptowane</option>
+            <option value="declined">Odrzucone</option>
+            <option value="cancelled">Anulowane</option>
+          </select>
+          <button type="button" class="admin-button" id="refresh-requests">Odśwież</button>
+        </div>
+        <p class="admin-message" id="dashboard-message" role="status" aria-live="polite"></p>
+        <div class="request-list" id="request-list"></div>
+      </section>
+    </main>
+    <footer class="admin-footer">
+      <span>Ceglane Wzgórza · Panel rezerwacji</span>
+      <a href="BOOKING_SETUP.md">Instrukcja konfiguracji</a>
+    </footer>
+  </body>
+</html>
